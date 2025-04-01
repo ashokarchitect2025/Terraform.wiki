@@ -21,7 +21,7 @@ provider "aws" {
 
 Here, the AWS provider is configured with the region set to `us-east-1`, one of AWS's available regions for resource deployment. The `access_key` and `secret_key` need to be populated with your AWS credentials to allow Terraform to authenticate and perform operations on your AWS account.
 
-=============================================================================================================
+=========================================================================================================
 
 This block declares an EC2 instance resource called `Linux-server-1.
 
