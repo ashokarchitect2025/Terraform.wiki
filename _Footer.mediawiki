@@ -1,14 +1,1 @@
-This wiki serves as a comprehensive resource for all things related to Terraform projects and their deployments, offering detailed insights and guidance to navigate the intricate infrastructure landscape as code.
-
-Introduction
-    
-    Create an account on AWS and Azure and have an active subscription.
-    
-Download tools:
-    Terraform download https://developer.hashicorp.com/terraform/install
-    Download AWS cli  "https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html"
-    Download Azure CLI "https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-windows?tabs=azure-cli"
-    Visual studio code editor "https://code.visualstudio.com/Download"
-
-Teeraform Reference:
-https://registry.terraform.io/
+This configuration file serves as a guide for deploying an Amazon Linux EC2 instance in the AWS infrastructure, enabling efficient setup and management of your cloud resources.
