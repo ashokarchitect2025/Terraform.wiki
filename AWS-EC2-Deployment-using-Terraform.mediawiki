@@ -1,3 +1,5 @@
+# Script to deploy AWS linux instance in AWS using terraform
+
 terraform {
   required_providers {
     aws = {
