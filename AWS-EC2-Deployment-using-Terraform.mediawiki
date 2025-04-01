@@ -1,4 +1,8 @@
-# Script to deploy AWS linux instance in AWS using terraform
+Terraform Configuration Description
+
+This Terraform configuration is designed to provision a Linux server on Amazon Web Services (AWS) using the AWS provider. Below is a breakdown of its components and their functionality.
+
+This block specifies the required providers for this Terraform configuration. It indicates that we are using the AWS provider from HashiCorp, specifically version 5.93.0. This ensures that the necessary resources can be accessed and managed within AWS.
 
 terraform {
   required_providers {
@@ -15,6 +19,20 @@ provider "aws" {
   secret_key = ""
 }
 
+Here, the AWS provider is configured with the region set to `us-east-1`, which is one of AWS's available regions for resource deployment. The `access_key` and `secret_key` need to be populated with your AWS credentials to allow Terraform to authenticate and perform operations on your AWS account.
+
+==========================================================================================================================================
+
+This block declares an EC2 instance resource called `Linux-server-1.
+
+- **Instance Type**: The instance is configured as `t2.micro`, which is eligible for the AWS Free Tier and is suitable for small workloads.
+- **AMI**: This should be replaced with a valid Amazon Machine Image (AMI) ID to launch the instance. The placeholder `ami-071226ecf16aa7d96` signifies that the correct AMI ID should be inserted.
+- **Key Name**: This specifies the key pair (`Terraform_Key`) that will allow SSH access to the instance.
+- **Public IP Address**: The `associate_public_ip_address` is set to `true`, meaning the instance will be assigned a public IP address for internet connectivity.
+- **Security Group**: The instance is associated with an existing security group referenced by `data.aws_security_group.existing_sg.id`.
+- **Tags**: The instance is tagged with `Env = "Automation"` and `Name = "Linux-Test-Server"` for easier identification and management in the AWS console.
+
+
 resource "aws_instance" "Linux-server-1" {
   instance_type     = "t2.micro"
   ami               = "ami-071226ecf16aa7d96"
@@ -30,3 +48,9 @@ resource "aws_instance" "Linux-server-1" {
 data "aws_security_group" "existing_sg" {
   name = "Web-Server"
 }
+
+This block defines a data source that looks up an existing security group named `Web-Server`. This security group will control the inbound and outbound traffic for the `Linux-server-1` instance, ensuring it adheres to any predefined firewall rules.
+
+Summary
+
+This Terraform configuration sets up an EC2 instance in the `us-east-1` region on AWS. By utilizing defined resources and data sources, it facilitates the automated deployment of infrastructure, making it ideal for use in development and testing environments. Remember to fill in the AWS credentials and the correct AMI ID before applying this configuration.
